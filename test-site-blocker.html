@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Site Blocker Test Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-height: 100vh;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+        }
+        .test-section {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            border-left: 4px solid #4CAF50;
+        }
+        .instructions {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            border-left: 4px solid #FF9800;
+        }
+        .url-examples {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .url-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        .url-card:hover {
+            transform: translateY(-5px);
+        }
+        .url-card a {
+            color: #4CAF50;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .url-card a:hover {
+            text-decoration: underline;
+        }
+        .warning {
+            background: rgba(255, 152, 0, 0.2);
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #FF9800;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚫 Site Blocker Test Page</h1>
+        
+        <div class="instructions">
+            <h2>📋 How to Test Site Blocker</h2>
+            <ol>
+                <li>Open the Qlyzer extension popup</li>
+                <li>Go to the "More Tools" tab</li>
+                <li>Enable the "Site Blocker" tool</li>
+                <li>Add this page's URL to the blocked sites list</li>
+                <li>Refresh this page to see the blocking effect</li>
+            </ol>
+        </div>
+
+        <div class="test-section">
+            <h2>🎯 Test URLs</h2>
+            <p>Try adding these URLs to your Site Blocker to test different blocking scenarios:</p>
+            
+            <div class="url-examples">
+                <div class="url-card">
+                    <h3>Current Page</h3>
+                    <a href="#" onclick="copyToClipboard(window.location.href)">Copy Current URL</a>
+                </div>
+                <div class="url-card">
+                    <h3>Google</h3>
+                    <a href="https://google.com" target="_blank">google.com</a>
+                </div>
+                <div class="url-card">
+                    <h3>Facebook</h3>
+                    <a href="https://facebook.com" target="_blank">facebook.com</a>
+                </div>
+                <div class="url-card">
+                    <h3>YouTube</h3>
+                    <a href="https://youtube.com" target="_blank">youtube.com</a>
+                </div>
+                <div class="url-card">
+                    <h3>Twitter</h3>
+                    <a href="https://twitter.com" target="_blank">twitter.com</a>
+                </div>
+                <div class="url-card">
+                    <h3>Instagram</h3>
+                    <a href="https://instagram.com" target="_blank">instagram.com</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h2>⚙️ Block Modes</h2>
+            <p>Test different blocking modes in the Site Blocker settings:</p>
+            <ul>
+                <li><strong>Redirect:</strong> Shows blocking page with "Go Back" and "Go to Google" buttons</li>
+                <li><strong>Hide:</strong> Shows blocking page with "Continue Anyway" button</li>
+                <li><strong>Close:</strong> Automatically closes the tab after 3 seconds</li>
+            </ul>
+        </div>
+
+        <div class="warning">
+            <h3>⚠️ Important Notes</h3>
+            <ul>
+                <li>Make sure to add the full URL including "https://" for proper blocking</li>
+                <li>You can add domains (e.g., "facebook.com") or full URLs (e.g., "https://facebook.com")</li>
+                <li>The Site Blocker will match both exact URLs and hostnames</li>
+                <li>To unblock a site, remove it from the blocked sites list in the extension</li>
+            </ul>
+        </div>
+
+        <div class="test-section">
+            <h2>🔧 Debug Information</h2>
+            <p>Current URL: <code id="currentUrl"></code></p>
+            <p>Hostname: <code id="hostname"></code></p>
+            <button onclick="showDebugInfo()" style="background: #4CAF50; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; margin-top: 10px;">
+                Show Debug Info
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Display current URL and hostname
+        document.getElementById('currentUrl').textContent = window.location.href;
+        document.getElementById('hostname').textContent = window.location.hostname;
+
+        // Copy to clipboard function
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                alert('URL copied to clipboard!');
+            }).catch(err => {
+                console.error('Failed to copy: ', err);
+                // Fallback for older browsers
+                const textArea = document.createElement('textarea');
+                textArea.value = text;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                alert('URL copied to clipboard!');
+            });
+        }
+
+        // Show debug information
+        function showDebugInfo() {
+            const debugInfo = `
+                Current URL: ${window.location.href}
+                Hostname: ${window.location.hostname}
+                Protocol: ${window.location.protocol}
+                Port: ${window.location.port || 'default'}
+                Path: ${window.location.pathname}
+                Search: ${window.location.search}
+                Hash: ${window.location.hash}
+            `;
+            alert(debugInfo);
+        }
+
+        // Check if Qlyzer extension is loaded
+        if (typeof chrome !== 'undefined' && chrome.runtime && chrome.runtime.id) {
+            console.log('Qlyzer extension detected');
+        } else {
+            console.log('Qlyzer extension not detected');
+        }
+    </script>
+</body>
+</html>

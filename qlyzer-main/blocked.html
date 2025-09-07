@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Access Blocked - Qlyzer</title>
+    <style>
+        :root {
+            --primary-color: #6264A7;
+            --error-color: #C4314B;
+            --background: #FFFFFF;
+            --text-primary: #242424;
+            --text-secondary: #484644;
+            --border: #E1DFDD;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background-color: #f9f9f9;
+            padding: 2rem;
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            margin-top: 2rem;
+        }
+        
+        .icon {
+            font-size: 48px;
+            margin-bottom: 1rem;
+            color: var(--error-color);
+        }
+        
+        h1 {
+            color: var(--error-color);
+            margin-bottom: 1rem;
+        }
+        
+        p {
+            margin-bottom: 1.5rem;
+            color: var(--text-secondary);
+        }
+        
+        .blocked-url {
+            background: #f5f5f5;
+            padding: 0.75rem;
+            border-radius: 4px;
+            font-family: monospace;
+            word-break: break-all;
+            margin: 1rem 0;
+            border-left: 3px solid var(--error-color);
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--primary-color);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 500;
+            margin: 0.5rem;
+            transition: background-color 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background: #4a4c8a;
+        }
+        
+        .btn-secondary {
+            background: #f0f0f0;
+            color: var(--text-primary);
+        }
+        
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 2rem;
+            color: var(--primary-color);
+        }
+        
+        .reason {
+            background: #fff8f8;
+            border-left: 3px solid var(--error-color);
+            padding: 1rem;
+            margin: 1rem 0;
+            text-align: left;
+            border-radius: 0 4px 4px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="logo">Qlyzer</div>
+    <div class="container">
+        <div class="icon">🚫</div>
+        <h1>Access Blocked</h1>
+        
+        <div id="blockedReason" class="reason" style="display: none;">
+            <p id="reasonText"></p>
+        </div>
+        
+        <p>The following website has been blocked by Qlyzer:</p>
+        <div class="blocked-url" id="blockedUrl">Loading...</div>
+        
+        <div style="margin-top: 2rem;">
+            <a href="#" id="backBtn" class="btn btn-secondary">Go Back</a>
+            <a href="#" id="settingsBtn" class="btn">Settings</a>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const blockedUrl = params.get('url') || 'Unknown URL';
+            const reason = params.get('reason') || 'blocked';
+            
+            document.getElementById('blockedUrl').textContent = decodeURIComponent(blockedUrl);
+            
+            const reasonText = document.getElementById('reasonText');
+            const blockedReason = document.getElementById('blockedReason');
+            
+            if (reason === 'adult') {
+                reasonText.textContent = 'This website contains adult content and has been blocked by Child Lock.';
+                blockedReason.style.display = 'block';
+            } else if (reason === 'blocked') {
+                reasonText.textContent = 'This website is on your blocked sites list.';
+                blockedReason.style.display = 'block';
+            }
+            
+            // Set up button actions
+            document.getElementById('backBtn').addEventListener('click', (e) => {
+                e.preventDefault();
+                window.history.back();
+            });
+            
+            document.getElementById('settingsBtn').addEventListener('click', (e) => {
+                e.preventDefault();
+                chrome.runtime.sendMessage({ action: 'openOptionsPage' });
+            });
+        });
+    </script>
+</body>
+</html>

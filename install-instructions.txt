@@ -1,0 +1,37 @@
+QLYZER EXTENSION INSTALLATION GUIDE
+===================================
+
+1. Download and Extract:
+   - Download the entire QlyzerInspect folder
+   - Make sure all files are in the same directory
+
+2. Open Chrome Extensions:
+   - Open Chrome browser
+   - Type: chrome://extensions/ in the address bar
+   - Press Enter
+
+3. Enable Developer Mode:
+   - Click the toggle switch for "Developer mode" in the top right corner
+
+4. Load Extension:
+   - Click "Load unpacked" button
+   - Select the QlyzerInspect folder (the one containing manifest.json)
+   - Click "Select Folder"
+
+5. Verify Installation:
+   - You should see Qlyzer appear in the extensions list
+   - The extension icon should appear in your Chrome toolbar
+
+6. Test the Extension:
+   - Visit any website (like google.com)
+   - Click the Qlyzer icon in your toolbar
+   - The analysis should start automatically
+
+TROUBLESHOOTING:
+- If you get manifest errors, make sure you're selecting the correct folder
+- The folder should contain: manifest.json, popup/, content/, background/, lib/ folders
+- Refresh the extensions page if needed
+
+STRIPE SETUP (Optional):
+- To enable Pro features, you'll need Stripe API keys
+- The extension works fully without payment integration for testing

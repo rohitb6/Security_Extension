@@ -1,0 +1,63 @@
+{
+  "manifest_version": 3,
+  "name": "Qlyzer - Website Analysis & Security Tools",
+  "version": "1.1.0",
+  "description": "Comprehensive website analysis, security auditing, ad blocking, and content filtering with premium features",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting",
+    "tabs",
+    "webRequest",
+    "webRequestBlocking",
+    "declarativeNetRequest",
+    "declarativeNetRequestFeedback"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background/background-merged.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content/content.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content/tools-content.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Qlyzer Analysis",
+    "default_icon": {
+      "16": "assets/icons/icon16.jpg",
+      "48": "assets/icons/icon48.jpg",
+      "128": "assets/icons/icon128.jpg"
+    }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "lib/*.js",
+        "blocked.html"
+      ],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "declarative_net_request": {
+    "rule_resources": [{
+      "id": "ruleset_1",
+      "enabled": true,
+      "path": "rules.json"
+    }]
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  },
+  "options_page": "options.html"
+}

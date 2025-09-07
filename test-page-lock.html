@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Page Lock - Qlyzer Extension</title>
+    <style>
+        body {
+            font-family: 'Poppins', Arial, sans-serif;
+            margin: 0;
+            padding: 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        .instructions {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+            text-align: left;
+        }
+        .instructions h2 {
+            margin-top: 0;
+            color: #ffd700;
+        }
+        .instructions ol {
+            line-height: 1.8;
+        }
+        .test-area {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        button {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 10px;
+            transition: all 0.3s ease;
+        }
+        button:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+        }
+        .status {
+            font-size: 1.1rem;
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔒 Page Lock Test</h1>
+        <p>Test the Qlyzer Page Lock functionality</p>
+        
+        <div class="instructions">
+            <h2>How to Test Page Lock:</h2>
+            <ol>
+                <li>Open the Qlyzer extension popup</li>
+                <li>Go to the "More Tools" tab</li>
+                <li>Enable the "Page Lock" tool</li>
+                <li>Set a password (minimum 4 characters)</li>
+                <li>Set timeout to 30 seconds for quick testing</li>
+                <li>Save the password</li>
+                <li>Wait for 30 seconds without moving mouse or typing</li>
+                <li>The page should lock automatically</li>
+                <li>Enter your password and press Enter or click Unlock</li>
+            </ol>
+        </div>
+        
+        <div class="test-area">
+            <h3>Test Area</h3>
+            <p>Move your mouse around or type in this area to reset the timer</p>
+            <input type="text" placeholder="Type something here..." style="padding: 10px; border: none; border-radius: 5px; margin: 10px; width: 300px;">
+            <br>
+            <button onclick="alert('Button clicked! Timer should reset.')">Click Me</button>
+            <button onclick="simulateActivity()">Simulate Activity</button>
+        </div>
+        
+        <div class="status" id="status">
+            Status: Waiting for Page Lock to be enabled...
+        </div>
+        
+        <div class="test-area">
+            <h3>Debug Information</h3>
+            <p>Open browser console (F12) to see debug messages</p>
+            <p>Look for messages starting with "Qlyzer Tools Content Script"</p>
+        </div>
+    </div>
+
+    <script>
+        function simulateActivity() {
+            // Simulate mouse movement
+            const event = new MouseEvent('mousemove', {
+                clientX: Math.random() * window.innerWidth,
+                clientY: Math.random() * window.innerHeight
+            });
+            document.dispatchEvent(event);
+            
+            // Simulate keypress
+            const keyEvent = new KeyboardEvent('keypress', {
+                key: 'a'
+            });
+            document.dispatchEvent(keyEvent);
+            
+            document.getElementById('status').textContent = 'Status: Activity simulated! Timer should reset.';
+        }
+        
+        // Update status every 5 seconds
+        setInterval(() => {
+            const now = new Date().toLocaleTimeString();
+            document.getElementById('status').textContent = `Status: Page active at ${now} - Move mouse or type to reset timer`;
+        }, 5000);
+        
+        // Add some random content to make the page more interesting
+        const colors = ['#ff6b6b', '#4ecdc4', '#45b7d1', '#96ceb4', '#feca57', '#ff9ff3'];
+        let colorIndex = 0;
+        
+        setInterval(() => {
+            document.body.style.background = `linear-gradient(135deg, ${colors[colorIndex]} 0%, ${colors[(colorIndex + 1) % colors.length]} 100%)`;
+            colorIndex = (colorIndex + 1) % colors.length;
+        }, 10000);
+    </script>
+</body>
+</html>

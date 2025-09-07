@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Child Lock Test Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-height: 100vh;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .test-section {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+        }
+        .test-content {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+        }
+        .blocked-content {
+            background: rgba(231, 76, 60, 0.3);
+            border-left-color: #e74c3c;
+        }
+        .safe-content {
+            background: rgba(46, 204, 113, 0.3);
+            border-left-color: #2ecc71;
+        }
+        button {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px;
+        }
+        button:hover {
+            background: #2980b9;
+        }
+        .instructions {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .status {
+            font-weight: bold;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        .success { background: rgba(46, 204, 113, 0.3); }
+        .error { background: rgba(231, 76, 60, 0.3); }
+        .info { background: rgba(52, 152, 219, 0.3); }
+        .warning { background: rgba(241, 196, 15, 0.3); }
+        .keyword-test {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 5px 10px;
+            margin: 5px;
+            border-radius: 15px;
+            font-size: 14px;
+        }
+        .url-test {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>👶 Child Lock Test Page</h1>
+        
+        <div class="instructions">
+            <h3>📋 How to Test Child Lock:</h3>
+            <ol>
+                <li><strong>Enable Child Lock:</strong> Open Qlyzer popup → More Tools → Enable Child Lock</li>
+                <li><strong>Configure Settings:</strong> Set age group and review blocked keywords</li>
+                <li><strong>Test Content:</strong> Scroll down and try the test sections below</li>
+                <li><strong>Check Results:</strong> Content with blocked keywords should be blocked with overlay</li>
+            </ol>
+        </div>
+
+        <div class="test-section">
+            <h3>🧪 Test Status</h3>
+            <div id="status" class="status info">Ready to test...</div>
+            <button onclick="checkChildLockStatus()">Check Child Lock Status</button>
+            <button onclick="testKeywords()">Test Keywords</button>
+            <button onclick="simulateBlockedContent()">Simulate Blocked Content</button>
+        </div>
+
+        <div class="test-section">
+            <h3>🔍 Keyword Tests</h3>
+            <p>These sections contain different keywords to test the Child Lock functionality:</p>
+            
+            <div class="test-content safe-content">
+                <h4>✅ Safe Content (Should NOT be blocked)</h4>
+                <p>This is a safe article about technology and education. It contains words like "computer", "learning", "school", and "science". Perfect for children of all ages.</p>
+            </div>
+
+            <div class="test-content blocked-content">
+                <h4>❌ Blocked Content (Should be blocked)</h4>
+                <p>This content contains inappropriate material including words like <span class="keyword-test">porn</span>, <span class="keyword-test">adult</span>, <span class="keyword-test">xvideos</span>, and <span class="keyword-test">explicit</span> content that should be blocked by Child Lock.</p>
+            </div>
+
+            <div class="test-content">
+                <h4>🔍 Mixed Content Test</h4>
+                <p>This is a mixed content area. It has some safe content about <span class="keyword-test">porn</span>ography awareness and education, but also contains <span class="keyword-test">adult</span> themes that might be inappropriate for young children.</p>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h3>🌐 URL Tests</h3>
+            <p>Test URLs that should trigger Child Lock:</p>
+            <div class="url-test">
+                <strong>Test URLs (copy and paste in address bar):</strong><br>
+                • <a href="#" onclick="testURL('https://example.com/porn-content')">https://example.com/porn-content</a><br>
+                • <a href="#" onclick="testURL('https://test.com/adult-movies')">https://test.com/adult-movies</a><br>
+                • <a href="#" onclick="testURL('https://site.com/xvideos-test')">https://site.com/xvideos-test</a><br>
+                • <a href="#" onclick="testURL('https://example.com/safe-content')">https://example.com/safe-content</a>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h3>📊 Dynamic Content Test</h3>
+            <p>Test how Child Lock handles dynamically added content:</p>
+            <button onclick="addBlockedContent()">Add Blocked Content</button>
+            <button onclick="addSafeContent()">Add Safe Content</button>
+            <button onclick="addMixedContent()">Add Mixed Content</button>
+            <div id="dynamic-content"></div>
+        </div>
+
+        <div class="test-section">
+            <h3>🎯 Age Group Tests</h3>
+            <p>Test different age group settings:</p>
+            <div class="test-content">
+                <h4>Age 3-8 Content</h4>
+                <p>This content is appropriate for very young children. It talks about <span class="keyword-test">porn</span> in the context of "pornography awareness" which might be too advanced for this age group.</p>
+            </div>
+            <div class="test-content">
+                <h4>Age 9-12 Content</h4>
+                <p>This content is for pre-teens. It discusses <span class="keyword-test">adult</span> topics in an educational context, which might be appropriate for this age group.</p>
+            </div>
+            <div class="test-content">
+                <h4>Age 13-16 Content</h4>
+                <p>This content is for teenagers. It covers <span class="keyword-test">explicit</span> topics in a mature, educational way that might be suitable for older teens.</p>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h3>🔧 Debug Information</h3>
+            <div id="debug-info">
+                <p>Extension loaded: <span id="extension-status">Checking...</span></p>
+                <p>Child Lock enabled: <span id="child-lock-status">Unknown</span></p>
+                <p>Age Group: <span id="age-group">Unknown</span></p>
+                <p>Blocked Keywords: <span id="blocked-keywords">Loading...</span></p>
+            </div>
+            <button onclick="showDebugInfo()">Show Debug Info</button>
+        </div>
+    </div>
+
+    <script>
+        // Check if extension is loaded
+        function checkExtension() {
+            if (typeof chrome !== 'undefined' && chrome.runtime && chrome.runtime.id) {
+                document.getElementById('extension-status').textContent = '✅ Loaded';
+                document.getElementById('extension-status').style.color = 'lightgreen';
+                checkChildLockStatus();
+            } else {
+                document.getElementById('extension-status').textContent = '❌ Not loaded';
+                document.getElementById('extension-status').style.color = 'red';
+            }
+        }
+
+        // Check Child Lock status
+        function checkChildLockStatus() {
+            if (typeof chrome !== 'undefined' && chrome.storage) {
+                chrome.storage.local.get(['qlyzer_tools_state'], (result) => {
+                    if (result.qlyzer_tools_state) {
+                        const toolsState = result.qlyzer_tools_state;
+                        if (toolsState.childLock && toolsState.childLock.enabled) {
+                            document.getElementById('child-lock-status').textContent = '✅ Enabled';
+                            document.getElementById('child-lock-status').style.color = 'lightgreen';
+                            document.getElementById('age-group').textContent = toolsState.childLock.ageGroup || 'Not set';
+                            document.getElementById('blocked-keywords').textContent = toolsState.childLock.blockedKeywords ? toolsState.childLock.blockedKeywords.join(', ') : 'Not set';
+                            document.getElementById('status').textContent = 'Child Lock is enabled and ready to test!';
+                            document.getElementById('status').className = 'status success';
+                        } else {
+                            document.getElementById('child-lock-status').textContent = '❌ Disabled';
+                            document.getElementById('child-lock-status').style.color = 'red';
+                            document.getElementById('status').textContent = 'Please enable Child Lock in the extension popup.';
+                            document.getElementById('status').className = 'status error';
+                        }
+                    } else {
+                        document.getElementById('status').textContent = 'No tools state found. Please configure the extension.';
+                        document.getElementById('status').className = 'status error';
+                    }
+                });
+            }
+        }
+
+        // Test keywords
+        function testKeywords() {
+            const keywords = ['porn', 'adult', 'xvideos', 'explicit', 'dick', 'pussy'];
+            let foundKeywords = [];
+            
+            keywords.forEach(keyword => {
+                if (document.body.innerText.toLowerCase().includes(keyword)) {
+                    foundKeywords.push(keyword);
+                }
+            });
+            
+            if (foundKeywords.length > 0) {
+                document.getElementById('status').textContent = `Found blocked keywords: ${foundKeywords.join(', ')}`;
+                document.getElementById('status').className = 'status warning';
+            } else {
+                document.getElementById('status').textContent = 'No blocked keywords found in current content';
+                document.getElementById('status').className = 'status info';
+            }
+        }
+
+        // Simulate blocked content
+        function simulateBlockedContent() {
+            const testContent = document.createElement('div');
+            testContent.innerHTML = '<p>This is a test with <span>porn</span> content that should trigger Child Lock.</p>';
+            testContent.style.display = 'none';
+            document.body.appendChild(testContent);
+            
+            // Trigger content check
+            if (typeof window.checkChildLockContent === 'function') {
+                window.checkChildLockContent();
+            }
+            
+            document.getElementById('status').textContent = 'Added test content with blocked keywords';
+            document.getElementById('status').className = 'status info';
+        }
+
+        // Test URL
+        function testURL(url) {
+            document.getElementById('status').textContent = `Testing URL: ${url}`;
+            document.getElementById('status').className = 'status info';
+            
+            // Simulate URL change
+            const originalURL = window.location.href;
+            Object.defineProperty(window.location, 'href', {
+                writable: true,
+                value: url
+            });
+            
+            // Trigger content check
+            if (typeof window.checkChildLockContent === 'function') {
+                window.checkChildLockContent();
+            }
+            
+            // Restore original URL
+            setTimeout(() => {
+                Object.defineProperty(window.location, 'href', {
+                    writable: true,
+                    value: originalURL
+                });
+            }, 1000);
+        }
+
+        // Add blocked content dynamically
+        function addBlockedContent() {
+            const content = document.createElement('div');
+            content.className = 'test-content blocked-content';
+            content.innerHTML = '<h4>Dynamically Added Blocked Content</h4><p>This content contains <span class="keyword-test">porn</span> and <span class="keyword-test">adult</span> keywords that should trigger Child Lock.</p>';
+            document.getElementById('dynamic-content').appendChild(content);
+            
+            document.getElementById('status').textContent = 'Added blocked content dynamically';
+            document.getElementById('status').className = 'status info';
+        }
+
+        // Add safe content dynamically
+        function addSafeContent() {
+            const content = document.createElement('div');
+            content.className = 'test-content safe-content';
+            content.innerHTML = '<h4>Dynamically Added Safe Content</h4><p>This is safe content about technology and education that should not be blocked.</p>';
+            document.getElementById('dynamic-content').appendChild(content);
+            
+            document.getElementById('status').textContent = 'Added safe content dynamically';
+            document.getElementById('status').className = 'status info';
+        }
+
+        // Add mixed content dynamically
+        function addMixedContent() {
+            const content = document.createElement('div');
+            content.className = 'test-content';
+            content.innerHTML = '<h4>Dynamically Added Mixed Content</h4><p>This content has both safe and <span class="keyword-test">explicit</span> content that might trigger Child Lock.</p>';
+            document.getElementById('dynamic-content').appendChild(content);
+            
+            document.getElementById('status').textContent = 'Added mixed content dynamically';
+            document.getElementById('status').className = 'status info';
+        }
+
+        // Show debug info
+        function showDebugInfo() {
+            if (typeof window.qlyzerDebug === 'function') {
+                window.qlyzerDebug();
+                document.getElementById('status').textContent = 'Debug info printed to console (F12)';
+                document.getElementById('status').className = 'status info';
+            } else {
+                document.getElementById('status').textContent = 'Debug function not available';
+                document.getElementById('status').className = 'status error';
+            }
+        }
+
+        // Check extension on load
+        checkExtension();
+        
+        // Check every 2 seconds
+        setInterval(checkExtension, 2000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qlyzer - Settings</title>
+    <style>
+        :root {
+            --primary-color: #6264A7;
+            --secondary-color: #464775;
+            --background: #FFFFFF;
+            --surface: #F3F2F1;
+            --border: #E1DFDD;
+            --text-primary: #242424;
+            --text-secondary: #484644;
+            --error-color: #C4314B;
+            --success-color: #237B4B;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+        }
+        
+        body {
+            background: var(--background);
+            color: var(--text-primary);
+            line-height: 1.6;
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .version {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-left: 10px;
+        }
+        
+        h1 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+        
+        h2 {
+            font-size: 18px;
+            margin: 25px 0 15px;
+            color: var(--primary-color);
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .section {
+            background: var(--surface);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border);
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+        
+        input[type="text"],
+        input[type="password"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .checkbox-group input[type="checkbox"] {
+            margin-right: 10px;
+        }
+        
+        button {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: background-color 0.2s;
+        }
+        
+        button:hover {
+            background: var(--secondary-color);
+        }
+        
+        button.secondary {
+            background: var(--surface);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .alert {
+            padding: 12px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            display: none;
+        }
+        
+        .alert-success {
+            background: #e6f4ea;
+            color: var(--success-color);
+            border: 1px solid #b7eb8f;
+        }
+        
+        .alert-error {
+            background: #fff1f0;
+            color: var(--error-color);
+            border: 1px solid #ffccc7;
+        }
+        
+        .blocked-sites {
+            margin-top: 15px;
+        }
+        
+        .site-list {
+            list-style: none;
+            max-height: 200px;
+            overflow-y: auto;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+        
+        .site-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 12px;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .site-item:last-child {
+            border-bottom: none;
+        }
+        
+        .remove-site {
+            color: var(--error-color);
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        .add-site-form {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .add-site-form input[type="text"] {
+            flex: 1;
+            margin-bottom: 0;
+        }
+        
+        .tab-buttons {
+            display: flex;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 20px;
+        }
+        
+        .tab-button {
+            padding: 10px 20px;
+            background: none;
+            border: none;
+            border-bottom: 2px solid transparent;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+        
+        .tab-button.active {
+            color: var(--primary-color);
+            border-bottom-color: var(--primary-color);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .footer {
+            margin-top: 30px;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 13px;
+            padding-top: 15px;
+            border-top: 1px solid var(--border);
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">
+            <span>🛡️</span>
+            <span>Qlyzer Settings</span>
+            <span class="version">v1.1.0</span>
+        </div>
+    </div>
+    
+    <div class="tab-buttons">
+        <button class="tab-button active" data-tab="general">General</button>
+        <button class="tab-button" data-tab="privacy">Privacy</button>
+        <button class="tab-button" data-tab="about">About</button>
+    </div>
+    
+    <div id="general-tab" class="tab-content active">
+        <div class="section">
+            <h2>General Settings</h2>
+            
+            <div class="form-group">
+                <div class="checkbox-group">
+                    <input type="checkbox" id="enableAnalytics" checked>
+                    <label for="enableAnalytics">Enable anonymous usage analytics</label>
+                </div>
+                <p class="hint">Help improve Qlyzer by sending anonymous usage data</p>
+            </div>
+            
+            <div class="form-group">
+                <div class="checkbox-group">
+                    <input type="checkbox" id="autoUpdate" checked>
+                    <label for="autoUpdate">Check for updates automatically</label>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>Appearance</h2>
+            
+            <div class="form-group">
+                <label for="theme">Theme</label>
+                <select id="theme">
+                    <option value="system">System Default</option>
+                    <option value="light">Light</option>
+                    <option value="dark">Dark</option>
+                </select>
+            </div>
+        </div>
+    </div>
+    
+    <div id="privacy-tab" class="tab-content">
+        <div class="section">
+            <h2>Privacy Settings</h2>
+            
+            <div class="form-group">
+                <div class="checkbox-group">
+                    <input type="checkbox" id="blockTrackers" checked>
+                    <label for="blockTrackers">Block third-party trackers</label>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <div class="checkbox-group">
+                    <input type="checkbox" id="httpsOnly" checked>
+                    <label for="httpsOnly">Always use HTTPS when available</label>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <div class="checkbox-group">
+                    <input type="checkbox" id="clearOnExit">
+                    <label for="clearOnExit">Clear browsing data on exit</label>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>Blocked Sites</h2>
+            
+            <div class="alert" id="blockedSitesAlert"></div>
+            
+            <div class="blocked-sites">
+                <div class="add-site-form">
+                    <input type="text" id="newBlockedSite" placeholder="example.com">
+                    <button id="addBlockedSite">Add</button>
+                </div>
+                
+                <ul class="site-list" id="blockedSitesList">
+                    <!-- Blocked sites will be listed here -->
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <div id="about-tab" class="tab-content">
+        <div class="section">
+            <h2>About Qlyzer</h2>
+            
+            <p>Qlyzer is a comprehensive website analysis and security tool that helps you browse the web safely and privately.</p>
+            
+            <div style="margin: 20px 0;">
+                <p><strong>Version:</strong> 1.1.0</p>
+                <p><strong>Last Updated:</strong> August 31, 2025</p>
+                <p><strong>License:</strong> MIT</p>
+            </div>
+            
+            <div class="button-group">
+                <button id="checkForUpdates" class="secondary">Check for Updates</button>
+                <button id="viewChangelog" class="secondary">View Changelog</button>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h3>Support</h3>
+            <p>If you have any questions or need help, please visit our <a href="#" id="helpCenter">Help Center</a>.</p>
+            
+            <div style="margin-top: 20px;">
+                <p>© 2025 Qlyzer. All rights reserved.</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p>Qlyzer - Your trusted web security companion</p>
+    </div>
+    
+    <div class="alert" id="saveAlert"></div>
+    
+    <script src="options.js"></script>
+</body>
+</html>

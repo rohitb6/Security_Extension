@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qlyzer - Website Analysis</title>
+    <link rel="stylesheet" href="popup/popup.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">
+                <span class="icon">🛡️</span>
+                <h1>Qlyzer</h1>
+            </div>
+            <div class="pro-badge" id="proBadge" style="display: none;">
+                <span class="icon">👑</span> PRO
+            </div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="overview">Overview</button>
+            <button class="tab-btn" data-tab="security">Security</button>
+            <button class="tab-btn" data-tab="technology">Technology</button>
+            <button class="tab-btn" data-tab="network">Network</button>
+            <button class="tab-btn" data-tab="vulnerabilities">Vulnerabilities</button>
+            <button class="tab-btn" data-tab="compatibility">Compatibility</button>
+            <button class="tab-btn" data-tab="more-tools">More Tools</button>
+        </div>
+
+        <div class="main-content">
+            <div class="content">
+        <!-- Overview Tab -->
+        <div id="overview" class="tab-content active">
+            <div class="site-info">
+                <h3><span class="icon">🌐</span> Site Information</h3>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <label>URL:</label>
+                        <span id="siteUrl">Loading...</span>
+                    </div>
+                    <div class="info-item">
+                        <label>IP Address:</label>
+                        <span id="siteIp">Loading...</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Server:</label>
+                        <span id="siteServer">Loading...</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="analytics-grid">
+                <div class="metric-card">
+                    <h4>Security Score</h4>
+                    <div class="score-display" id="securityScoreDisplay">
+                        <span id="securityScore">-</span>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <h4>Performance</h4>
+                    <div class="score-display" id="performanceScoreDisplay">
+                        <span id="performanceScore">-</span>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <h4>SEO Score</h4>
+                    <div class="score-display" id="seoScoreDisplay">
+                        <span id="seoScore">-</span>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <h4>Accessibility</h4>
+                    <div class="score-display" id="accessibilityScoreDisplay">
+                        <span id="accessibilityScore">-</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Security Tab -->
+        <div id="security" class="tab-content">
+            <div class="security-checks">
+                <h3><span class="icon">🛡️</span> Security Analysis</h3>
+                <div id="securityList">
+                    <div class="loading-placeholder">
+                        <span class="icon">⏳</span>
+                        <span>Running security analysis...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Technology Tab -->
+        <div id="technology" class="tab-content">
+            <div class="tech-stack">
+                <h3><span class="icon">💻</span> Technology Stack</h3>
+                <div id="techList">
+                    <div class="loading-placeholder">
+                        <span class="icon">⏳</span>
+                        <span>Detecting technologies...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Network Tab -->
+        <div id="network" class="tab-content">
+            <div class="network-info">
+                <h3><span class="icon">🌐</span> Network Information</h3>
+                <div class="network-grid">
+                    <div class="network-item">
+                        <label>Domain:</label>
+                        <span id="networkDomain">Loading...</span>
+                    </div>
+                    <div class="network-item">
+                        <label>IP Address:</label>
+                        <span id="networkIp">Loading...</span>
+                    </div>
+                    <div class="network-item">
+                        <label>Server:</label>
+                        <span id="networkServer">Loading...</span>
+                    </div>
+                    <div class="network-item">
+                        <label>Location:</label>
+                        <span id="networkLocation">Loading...</span>
+                    </div>
+                    <div class="network-item">
+                        <label>ISP:</label>
+                        <span id="networkIsp">Loading...</span>
+                    </div>
+                    <div class="network-item">
+                        <label>Organization:</label>
+                        <span id="networkOrg">Loading...</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dns-records">
+                <h4><span class="icon">📋</span> DNS Records</h4>
+                <div class="dns-grid" id="dnsRecords">
+                    <!-- DNS records will be populated here -->
+                </div>
+            </div>
+
+            <div class="port-scan">
+                <h3><span class="icon">🔍</span> Port Scanning</h3>
+                <p>Advanced port scanning requires Pro subscription</p>
+                <div class="pro-feature">
+                    <span class="icon">👑</span>
+                    <p>Unlock advanced port scanning with Qlyzer Pro</p>
+                    <button id="upgradeBtn" class="upgrade-btn">
+                        Upgrade to Pro - $9.99
+                    </button>
+                </div>
+                
+                <div id="portResults" class="port-results" style="display: none;">
+                    <h3><span class="icon">🔍</span> Port Scan Results</h3>
+                    <div class="port-list"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Vulnerabilities Tab -->
+        <div id="vulnerabilities" class="tab-content">
+            <div class="vulnerability-scanner">
+                <div class="scanner-header">
+                    <h3><span class="icon">🔍</span> Vulnerability Scanner</h3>
+                    <div class="scanner-controls">
+                        <button id="autoScanToggle" class="auto-scan-btn">
+                            <span class="icon">⚡</span> Auto-Scan: ON
+                        </button>
+                        <button id="manualScanBtn" class="scan-btn">
+                            <span class="icon">🔍</span> Quick Scan
+                        </button>
+                        <button id="downloadReportBtn" class="report-btn">
+                            <span class="icon">📄</span> Download Report
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Pro Lock Screen -->
+                <div id="proLockMessage" class="pro-lock-vuln" style="display: block;">
+                    <div class="lock-content">
+                        <div class="lock-icon">🔒</div>
+                        <h3>Premium Feature</h3>
+                        <p>Advanced vulnerability scanning requires Qlyzer Pro</p>
+                        <div class="features-list">
+                            <div class="feature-item">✓ XSS & SQL Injection Detection</div>
+                            <div class="feature-item">✓ OWASP Top 10 Compliance</div>
+                            <div class="feature-item">✓ Security Headers Analysis</div>
+                            <div class="feature-item">✓ CSRF Protection Verification</div>
+                            <div class="feature-item">✓ Sensitive Data Exposure Detection</div>
+                            <div class="feature-item">✓ Comprehensive Security Reports</div>
+                        </div>
+                        <button id="upgradeForVulnBtn" class="upgrade-btn">
+                            <span class="icon">⭐</span> Upgrade to Pro - $9.99
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Scanning Progress Indicator -->
+                <div id="scanningProgress" class="scanning-progress" style="display: none;">
+                    <div class="progress-content">
+                        <div class="spinner"></div>
+                        <h4>Security Scan in Progress...</h4>
+                        <p id="scanProgressText">Initializing vulnerability scan...</p>
+                        <div class="progress-bar">
+                            <div id="progressFill" class="progress-fill"></div>
+                        </div>
+                        <div id="scanSteps" class="scan-steps">
+                            <div class="scan-step" id="step1">🔍 Analyzing page structure</div>
+                            <div class="scan-step" id="step2">🛡️ Checking security headers</div>
+                            <div class="scan-step" id="step3">⚠️ Detecting XSS vulnerabilities</div>
+                            <div class="scan-step" id="step4">💉 Scanning for SQL injection</div>
+                            <div class="scan-step" id="step5">🔒 OWASP compliance check</div>
+                            <div class="scan-step" id="step6">📊 Generating security report</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Scan Results (Pro only) -->
+                <div id="scanResults" class="scan-results" style="display: none;">
+                    <div class="vulnerability-summary">
+                        <div class="vuln-score">
+                            <div class="score-circle" id="vulnScoreCircle">
+                                <span id="vulnScore">-</span>
+                            </div>
+                            <div class="score-label">Security Score</div>
+                        </div>
+                        <div class="vuln-stats">
+                            <div class="stat-item critical">
+                                <span class="stat-number" id="criticalCount">0</span>
+                                <span class="stat-label">Critical</span>
+                            </div>
+                            <div class="stat-item high">
+                                <span class="stat-number" id="highCount">0</span>
+                                <span class="stat-label">High</span>
+                            </div>
+                            <div class="stat-item medium">
+                                <span class="stat-number" id="mediumCount">0</span>
+                                <span class="stat-label">Medium</span>
+                            </div>
+                            <div class="stat-item low">
+                                <span class="stat-number" id="lowCount">0</span>
+                                <span class="stat-label">Low</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="vulnerability-checks">
+                        <h4><span class="icon">🛡️</span> Security Vulnerabilities</h4>
+                        <div id="vulnerabilityList" class="vulnerability-list">
+                            <!-- Vulnerability checks will be populated here -->
+                        </div>
+                    </div>
+
+                    <div class="owasp-checks">
+                        <h4><span class="icon">🔒</span> OWASP Top 10 Analysis</h4>
+                        <div id="owaspList" class="owasp-list">
+                            <!-- OWASP checks will be populated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cross-Browser Compatibility Tab -->
+        <div id="compatibility" class="tab-content">
+            <div class="compatibility-tracker">
+                <div class="compatibility-header">
+                    <h3><span class="icon">🌐</span> Cross-Browser Compatibility</h3>
+                    <div class="compatibility-controls">
+                        <button id="runCompatibilityCheck" class="scan-btn">
+                            <span class="icon">🔍</span> Check Compatibility
+                        </button>
+                        <button id="downloadCompatibilityReport" class="report-btn">
+                            <span class="icon">📄</span> Download Report
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Browser Support Overview -->
+                <div class="browser-overview">
+                    <h4><span class="icon">📊</span> Browser Support Summary</h4>
+                    <div class="browser-grid">
+                        <div class="browser-card chrome">
+                            <div class="browser-icon">🔴</div>
+                            <div class="browser-name">Chrome</div>
+                            <div class="support-score" id="chromeSupport">-</div>
+                            <div class="support-issues" id="chromeIssues">0 issues</div>
+                        </div>
+                        <div class="browser-card firefox">
+                            <div class="browser-icon">🦊</div>
+                            <div class="browser-name">Firefox</div>
+                            <div class="support-score" id="firefoxSupport">-</div>
+                            <div class="support-issues" id="firefoxIssues">0 issues</div>
+                        </div>
+                        <div class="browser-card safari">
+                            <div class="browser-icon">🧭</div>
+                            <div class="browser-name">Safari</div>
+                            <div class="support-score" id="safariSupport">-</div>
+                            <div class="support-issues" id="safariIssues">0 issues</div>
+                        </div>
+                        <div class="browser-card edge">
+                            <div class="browser-icon">📘</div>
+                            <div class="browser-name">Edge</div>
+                            <div class="support-score" id="edgeSupport">-</div>
+                            <div class="support-issues" id="edgeIssues">0 issues</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feature Compatibility Analysis -->
+                <div class="feature-compatibility">
+                    <h4><span class="icon">⚙️</span> Feature Compatibility Analysis</h4>
+                    <div class="compatibility-categories">
+                        <div class="category-tab active" data-category="css">CSS Features</div>
+                        <div class="category-tab" data-category="js">JavaScript APIs</div>
+                        <div class="category-tab" data-category="html">HTML Elements</div>
+                        <div class="category-tab" data-category="mobile">Mobile Support</div>
+                    </div>
+                    
+                    <div class="feature-results">
+                        <div id="cssFeatures" class="feature-category active">
+                            <div class="feature-list" id="cssFeatureList">
+                                <!-- CSS features will be populated here -->
+                            </div>
+                        </div>
+                        <div id="jsFeatures" class="feature-category">
+                            <div class="feature-list" id="jsFeatureList">
+                                <!-- JavaScript features will be populated here -->
+                            </div>
+                        </div>
+                        <div id="htmlFeatures" class="feature-category">
+                            <div class="feature-list" id="htmlFeatureList">
+                                <!-- HTML features will be populated here -->
+                            </div>
+                        </div>
+                        <div id="mobileFeatures" class="feature-category">
+                            <div class="feature-list" id="mobileFeatureList">
+                                <!-- Mobile features will be populated here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Detailed Issues -->
+                <div class="compatibility-issues">
+                    <h4><span class="icon">⚠️</span> Compatibility Issues</h4>
+                    <div class="issues-filter">
+                        <button class="filter-btn active" data-severity="all">All Issues</button>
+                        <button class="filter-btn" data-severity="critical">Critical</button>
+                        <button class="filter-btn" data-severity="warning">Warnings</button>
+                        <button class="filter-btn" data-severity="info">Info</button>
+                    </div>
+                    <div id="compatibilityIssuesList" class="issues-list">
+                        <!-- Issues will be populated here -->
+                    </div>
+                </div>
+
+                <!-- Recommendations -->
+                <div class="compatibility-recommendations">
+                    <h4><span class="icon">💡</span> Recommendations</h4>
+                    <div id="compatibilityRecommendations" class="recommendations-list">
+                        <!-- Recommendations will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
+
+        <!-- More Tools Tab -->
+        <div id="more-tools" class="tab-content">
+            <div class="tools-container">
+                <h3><span class="icon">🧰</span> More Tools</h3>
+                <p class="tools-description">Enhance your browsing experience with these additional tools</p>
+                
+                <div class="tools-grid">
+                    <div class="tool-card" id="adsBlockerTool">
+                        <div class="tool-icon">🚫</div>
+                        <h4>Ads Blocker</h4>
+                        <p>Block annoying ads and trackers</p>
+                        <label class="switch">
+                            <input type="checkbox" id="adsBlockerToggle">
+                            <span class="slider round"></span>
+                        </label>
+                    </div>
+
+                    <div class="tool-card" id="youtubeAdsBlockerTool">
+                        <div class="tool-icon">📺</div>
+                        <h4>YouTube Ads Blocker</h4>
+                        <p>Skip YouTube video ads automatically</p>
+                        <label class="switch">
+                            <input type="checkbox" id="youtubeAdsBlockerToggle">
+                            <span class="slider round"></span>
+                        </label>
+                    </div>
+
+                    <div class="tool-card" id="childLockTool">
+                        <div class="tool-icon">👶</div>
+                        <h4>Child Lock</h4>
+                        <p>Restrict access to adult content</p>
+                        <label class="switch">
+                            <input type="checkbox" id="childLockToggle">
+                            <span class="slider round"></span>
+                        </label>
+                    </div>
+
+                    <div class="tool-card" id="siteBlockerTool">
+                        <div class="tool-icon">🚫</div>
+                        <h4>Site Blocker</h4>
+                        <p>Block distracting websites</p>
+                        <button class="tool-config-btn" id="siteBlockerConfig">
+                            <span class="icon">⚙️</span> Configure
+                        </button>
+                    </div>
+
+                    <div class="tool-card" id="scamAlertTool">
+                        <div class="tool-icon">⚠️</div>
+                        <h4>Scam Alert</h4>
+                        <p>Warn about potential scams</p>
+                        <label class="switch">
+                            <input type="checkbox" id="scamAlertToggle">
+                            <span class="slider round"></span>
+                        </label>
+                    </div>
+
+                    <div class="tool-card" id="pageLockTool">
+                        <div class="tool-icon">🔒</div>
+                        <h4>Page Lock</h4>
+                        <p>Password protect web pages</p>
+                        <button class="tool-config-btn" id="pageLockConfig">
+                            <span class="icon">⚙️</span> Configure
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Site Blocker Modal -->
+    <div id="siteBlockerModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Blocked Websites</h3>
+            <div class="blocked-sites-container">
+                <div class="blocked-sites-list" id="blockedSitesList">
+                    <!-- Blocked sites will be listed here -->
+                </div>
+                <div class="add-site-container">
+                    <input type="text" id="siteToBlock" placeholder="example.com" class="site-input">
+                    <button id="addBlockedSite" class="add-site-btn">Add Site</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page Lock Modal -->
+    <div id="pageLockModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Page Lock Settings</h3>
+            <div class="password-container">
+                <div class="form-group">
+                    <label for="pageLockPassword">Set Password:</label>
+                    <input type="password" id="pageLockPassword" class="password-input" placeholder="Enter new password">
+                </div>
+                <div class="form-group">
+                    <label for="confirmPageLockPassword">Confirm Password:</label>
+                    <input type="password" id="confirmPageLockPassword" class="password-input" placeholder="Confirm password">
+                </div>
+                <div class="form-actions">
+                    <button id="savePageLockSettings" class="save-btn">Save Settings</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upgrade Modal -->
+    <div id="upgradeModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><span class="icon">👑</span> Upgrade to Qlyzer Pro</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="pricing-card">
+                    <h3>Qlyzer Pro</h3>
+                    <div class="price">$9.99</div>
+                    <div class="price-note">One-time purchase</div>
+                    <ul>
+                        <li>✓ Advanced port scanning</li>
+                        <li>✓ Detailed network analysis</li>
+                        <li>✓ Enhanced security reports</li>
+                        <li>✓ Priority support</li>
+                    </ul>
+                    <button id="purchase-btn" class="purchase-btn">Purchase Pro</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Developers Modal -->
+    <div id="developersModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><span class="icon">👥</span> Development Team</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="developers-grid">
+                    <div class="developer">
+                        <div class="dev-avatar">
+                            <span class="icon">👨‍💻</span>
+                        </div>
+                        <h3>Alex Johnson</h3>
+                        <p class="role">Lead Developer</p>
+                        <p class="email">alex@qwegle.com</p>
+                        <p class="bio">Full-stack developer with 8+ years experience in security and web technologies.</p>
+                    </div>
+                    <div class="developer">
+                        <div class="dev-avatar">
+                            <span class="icon">👩‍💻</span>
+                        </div>
+                        <h3>Sarah Chen</h3>
+                        <p class="role">Security Specialist</p>
+                        <p class="email">sarah@qwegle.com</p>
+                        <p class="bio">Cybersecurity expert specializing in web application security and penetration testing.</p>
+                    </div>
+                    <div class="developer">
+                        <div class="dev-avatar">
+                            <span class="icon">👨‍🎨</span>
+                        </div>
+                        <h3>Mike Rodriguez</h3>
+                        <p class="role">Frontend Engineer</p>
+                        <p class="email">mike@qwegle.com</p>
+                        <p class="bio">UI/UX developer focused on creating intuitive and responsive web interfaces.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+        <div class="footer">
+            <div class="footer-links">
+                <button id="developersBtn" class="link-btn">
+                    <span class="icon">👥</span> Developers
+                </button>
+            </div>
+            <div class="attribution">
+                Developed with <a href="https://qwegle.com" target="_blank">Qwegle</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="../lib/compatibility-analyzer.js"></script>
+    <script src="popup/popup.js"></script>
+    <script src="popup/tools.js"></script>
+</body>
+</html>
